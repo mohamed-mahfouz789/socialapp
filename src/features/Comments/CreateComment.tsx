@@ -1,7 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import React, { useRef, useState, type ChangeEvent } from "react";
 import { addcomment } from "./apis/add-comment.api";
-import { file } from "zod";
 
 export default function CreateComment({postId}:{postId:string}) {
 
@@ -11,7 +10,7 @@ export default function CreateComment({postId}:{postId:string}) {
    
     const query = useQueryClient();
    /////////mutationnnnnnn
-   const{mutate,data,isPending} = useMutation({mutationFn:addcomment,
+   const{mutate,isPending} = useMutation({mutationFn:addcomment,
     onSuccess:()=>{ 
         query.invalidateQueries({queryKey:['Feed']})
         query.invalidateQueries({queryKey:['comments',postId]})

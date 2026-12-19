@@ -18,7 +18,7 @@ export default function Login() {
   const context = useContext(AuthContextt);
   if(!context) {throw new Error()}
 
-const {isLogin,setLogin,setuser}= context;
+const {setLogin,setuser}= context;
 
   const { register, handleSubmit ,formState:{errors} } = 
   useForm<loginDataType>({
