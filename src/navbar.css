@@ -1,0 +1,395 @@
+/* ==========================================================================
+   Navbar & Social Layout — Layered White & Blue Theme
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #f0f5fb;       /* Softest cool ice-blue base layer */
+  --bg-surface: #ffffff;      /* Crisp pure-white elevated surface */
+  --bg-tint: #f8fbff;         /* Subtle blue-tinted secondary layer */
+  --bg-hover: #edf4ff;        /* Soft sky hover wash */
+  --bg-active: #e0eeff;       /* Active pill/link blue fill */
+
+  --blue-900: #0f294a;        /* Deep navy for primary text & brand */
+  --blue-700: #1d4ed8;        /* Strong cobalt for active accents */
+  --blue-600: #2563eb;        /* Primary brand & badge blue */
+  --blue-500: #3b82f6;        /* Interactive highlight blue */
+  --blue-200: #bfdbfe;        /* Soft border / ring blue */
+  --blue-100: #dbeafe;        /* Subtle outline / divider tint */
+
+  --text-primary: #0f294a;
+  --text-secondary: #476282;
+  --text-muted: #6b84a3;
+
+  --shadow-header: 0 2px 10px rgba(15, 41, 74, 0.06);
+  --shadow-card: 0 1px 3px rgba(15, 41, 74, 0.05), 0 1px 2px rgba(15, 41, 74, 0.03);
+  --shadow-dropdown: 0 12px 28px rgba(15, 41, 74, 0.12), 0 2px 6px rgba(29, 78, 216, 0.06);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+}
+
+/* Base App Shell (Layer 1: Ice-Blue Canvas) */
+.social-app {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #e8f1fc 0%, var(--bg-canvas) 260px, var(--bg-canvas) 100%);
+  color: var(--text-primary);
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+/* ==========================================================================
+   Top Header (Layer 2: Sticky White Bar over Blue Tint)
+   ========================================================================== */
+.social-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--blue-100);
+  box-shadow: var(--shadow-header);
+}
+
+.header-inner {
+  min-height: 64px;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Brand */
+.social-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--blue-900);
+  letter-spacing: -0.01em;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+}
+
+/* Main Header Nav */
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: transparent;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.header-link:hover {
+  background-color: var(--bg-hover);
+  color: var(--blue-700);
+}
+
+.header-link.active {
+  background-color: var(--bg-active);
+  color: var(--blue-700);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--blue-200);
+}
+
+/* ==========================================================================
+   Account Menu (<details> / <summary> / Dropdown)
+   ========================================================================== */
+.account-menu-wrap {
+  position: relative;
+}
+
+.account-menu-wrap > summary {
+  list-style: none;
+}
+
+.account-menu-wrap > summary::-webkit-details-marker {
+  display: none;
+}
+
+.account-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 12px 5px 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-tint);
+  border: 1px solid var(--blue-200);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.account-chip:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--blue-500);
+}
+
+.account-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.account-name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--blue-900);
+}
+
+.menu-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-active);
+  color: var(--blue-700);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.account-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 220px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--blue-200);
+  box-shadow: var(--shadow-dropdown);
+  z-index: 50;
+}
+
+.account-dropdown-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 8px 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--blue-100);
+}
+
+.account-dropdown-details a {
+  text-decoration: none;
+  color: var(--blue-900);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.account-dropdown-details a:hover {
+  color: var(--blue-600);
+}
+
+.account-dropdown-email {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-tint);
+  color: var(--blue-700);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.logout-btn:hover {
+  background-color: var(--blue-600);
+  border-color: var(--blue-600);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Main Content Grid (Side Nav + Route Outlet + Right Rail)
+   ========================================================================== */
+.social-content {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 220px;
+  gap: 20px;
+  align-items: start;
+  padding-top: 20px;
+  padding-bottom: 32px;
+}
+
+/* Give the profile page the full row beneath the top navigation. */
+.social-content.profile-content {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.profile-content .side-nav,
+.profile-content .rigth-rail-space {
+  display: none;
+}
+
+.profile-content .route-outlet {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* Side Navigation (Layer 2: White Card with Soft Blue Border) */
+.side-nav {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--blue-100);
+  box-shadow: var(--shadow-card);
+}
+
+.side-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: transparent;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.side-links:hover {
+  background-color: var(--bg-hover);
+  color: var(--blue-700);
+}
+
+.side-links.active {
+  background: linear-gradient(90deg, var(--bg-active) 0%, #eef5ff 100%);
+  color: var(--blue-700);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--blue-600);
+}
+
+/* Route Outlet (Layer 2: Clean White Workspace) */
+.route-outlet {
+  min-width: 0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+/* Right Rail Placeholder (Layer 2: Subtle Blue-White Panel) */
+.rigth-rail-space {
+  position: sticky;
+  top: 84px;
+  min-height: 240px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-tint) 100%);
+  border: 1px solid var(--blue-100);
+  box-shadow: var(--shadow-card);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .social-content {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  .rigth-rail-space {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-nav {
+    gap: 2px;
+  }
+
+  .header-link {
+    padding: 7px 10px;
+    font-size: 0.85rem;
+  }
+
+  .account-name {
+    display: none;
+  }
+
+  .social-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .side-nav {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 8px;
+  }
+
+  .side-links {
+    white-space: nowrap;
+  }
+
+  .side-links.active {
+    box-shadow: inset 0 -3px 0 var(--blue-600);
+  }
+}
